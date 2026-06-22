@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyUsagi | Kayıt Ol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="kayit.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="screen-container">
+        <div class="pixel-window">
+            <div class="window-titlebar">
+                <span class="titlebar-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </span>
+                <span class="titlebar-text">YENI_KULLANICI.exe</span>
+            </div>
+
+            <div class="window-body">
+                <div class="logo-area">
+                    <div class="bunny-preview" id="regBunny"></div>
+                    <h1 class="game-title">YENİ <span class="title-accent">HESAP</span></h1>
+                    <p class="game-sub">— Usagini sahiplen —</p>
+                </div>
+
+                <div class="form-area">
+                    <div class="reg-info-box">
+                        <span class="reg-info-icon">ℹ</span>
+                        <span class="reg-info-text">Usagi onu beslemeni bekliyor</span>
+                    </div>
+
+                    <?php if (isset($_GET['error'])): ?>
+                    <div class="pixel-alert alert-error">
+                        ► <?php echo htmlspecialchars($_GET['error']); ?>
+                    </div>
+                    <?php endif; ?>
+
+                    <form action="kayit.php" method="POST" class="pixel-form" id="regForm">
+                        <div class="input-group">
+                            <label class="pixel-label">KULLANICI ADI</label>
+                            <div class="input-wrapper">
+                                <span class="input-cursor">▶</span>
+                                <input
+                                    type="text"
+                                    name="username"
+                                    class="pixel-input"
+                                    placeholder="Ad girin"
+                                    autocomplete="off"
+                                    maxlength="30"
+                                    required
+                                >
+                            </div>
+                            <span class="input-hint">3-30 karakter, harf/rakam/alt çizgi</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="pixel-label">ŞİFRE</label>
+                            <div class="input-wrapper">
+                                <span class="input-cursor">▶</span>
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="password"
+                                    class="pixel-input"
+                                    placeholder="min. 6 karakter"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="pixel-label">ŞİFRE TEKRAR</label>
+                            <div class="input-wrapper" id="confirmWrapper">
+                                <span class="input-cursor">▶</span>
+                                <input
+                                    type="password"
+                                    name="password_confirm"
+                                    id="passwordConfirm"
+                                    class="pixel-input"
+                                    placeholder="şifreyi tekrarla"
+                                    required
+                                >
+                            </div>
+                            <span class="input-hint" id="pwMatchHint"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="pixel-label">TAVŞANININ ADI</label>
+                            <div class="input-wrapper">
+                                <span class="input-cursor">▶</span>
+                                <input
+                                    type="text"
+                                    name="bunny_name"
+                                    class="pixel-input"
+                                    placeholder="Usagi"
+                                    maxlength="30"
+                                    value="Usagi"
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="pixel-btn btn-register">
+                            <span class="btn-text">HESAP OLUŞTUR</span>
+                            <span class="btn-arrow">►</span>
+                        </button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p class="footer-text">Zaten hesabın var mı?</p>
+                        <a href="index.html" class="pixel-link">◄ GİRİŞ YAP</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="window-statusbar">
+                <span id="statusClock">--:--:--</span>
+                <span class="status-sep">|</span>
+                <span>KAYIT EKRANI</span>
+                <span class="status-sep">|</span>
+                <span id="statusBlink" class="blink">●</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="kayit.js"></script>
+</body>
+</html>

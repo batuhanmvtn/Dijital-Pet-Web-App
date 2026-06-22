@@ -1,0 +1,65 @@
+/* kayit.css — Kayıt ekranına özel ek stiller */
+
+.reg-info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(123, 110, 231, 0.1);
+    border: 1px dashed var(--px-accent);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.reg-info-icon {
+    font-family: var(--px-font);
+    font-size: 10px;
+    color: var(--px-accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.reg-info-text {
+    font-family: var(--px-font-lg);
+    font-size: 16px;
+    color: var(--px-text);
+    line-height: 1.5;
+}
+
+.input-hint {
+    font-family: var(--px-font);
+    font-size: 6px;
+    color: var(--px-text-mute);
+    line-height: 1.6;
+    display: block;
+}
+
+.input-hint.hint-ok    { color: var(--px-green2); }
+.input-hint.hint-error { color: var(--px-red); }
+
+.input-wrapper.match-ok    { border-color: var(--px-green2); }
+.input-wrapper.match-error { border-color: var(--px-red); }
+
+.btn-register {
+    background: #1a3a2a;
+    color: var(--px-green);
+    border-color: var(--px-green2);
+    box-shadow: 3px 3px 0 #0d2a1a, 0 0 20px rgba(78,255,145,0.15);
+}
+
+.btn-register:hover {
+    background: var(--px-green2);
+    color: var(--px-bg);
+    box-shadow: 4px 4px 0 #0d2a1a, 0 0 30px rgba(78,255,145,0.35);
+}
+
+/* Kayıt animasyonu — eat animasyonu (frame 4-7) */
+@keyframes eatAnim {
+    0%  { background-position: 0 -74px; }
+    25% { background-position: -55px -74px; }
+    50% { background-position: -110px -74px; }
+    75% { background-position: -165px -74px; }
+}
+
+#regBunny {
+    animation: eatAnim 0.8s steps(1) infinite !important;
+}

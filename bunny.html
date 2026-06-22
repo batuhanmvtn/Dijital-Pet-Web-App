@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyUsagi — <?= $petAd ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bunny.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <span class="logo-pixel">MY</span><span class="logo-accent">USAGI</span>
+            </div>
+            <div class="header-user">
+                <span class="user-label">▶</span>
+                <span class="user-name"><?= $username ?></span>
+            </div>
+            <a href="bunny.php?action=logout" class="logout-btn" id="logoutBtn">
+                <span class="logout-text">ÇIKIŞ</span>
+                <span class="logout-icon">✕</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="game-main">
+
+        <!-- ===== DIV 1: Tamagotchi ===== -->
+        <section class="game-panel panel-tamagotchi">
+            <div class="panel-titlebar">
+                <span class="panel-title">── USAGI: <span id="petName"><?= $petAd ?></span> ──</span>
+            </div>
+
+            <!-- Bunny animasyon alanı -->
+            <div class="bunny-stage">
+                <div class="stage-bg">
+                    <div class="grass-line"></div>
+                    <div class="cloud c1"></div>
+                    <div class="cloud c2"></div>
+                </div>
+                <div id="bunny" class="bunny-sprite"></div>
+            </div>
+
+            <!-- Stat çubukları -->
+            <div class="stats-area">
+                <div class="stat-row">
+                    <span class="stat-label">AÇLIK</span>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar" id="hungerBar">
+                            <div class="stat-fill hunger-fill" id="hungerFill" style="width:50%"></div>
+                        </div>
+                        <span class="stat-val" id="hungerVal">50</span>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">KİLO</span>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar" id="weightBar">
+                            <div class="stat-fill weight-fill" id="weightFill" style="width:10%"></div>
+                        </div>
+                        <span class="stat-val" id="weightVal">1.00 kg</span>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">YAŞ</span>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar">
+                            <div class="stat-fill age-fill" id="ageFill" style="width:1%"></div>
+                        </div>
+                        <span class="stat-val" id="ageVal">0 gün</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Besleme butonu -->
+            <div class="feed-area">
+                <button class="pixel-btn feed-btn" id="feedBtn">
+                    <span class="feed-icon">🥕</span>
+                    <span class="feed-text">BESLE</span>
+                </button>
+                <div class="feed-msg" id="feedMsg"></div>
+            </div>
+        </section>
+
+        <!-- ===== DIV 2: Grafik ===== -->
+        <section class="game-panel panel-chart">
+            <div class="panel-titlebar">
+                <span class="panel-title">── BÜYÜME GRAFİĞİ ──</span>
+            </div>
+            <div class="chart-info-row">
+                <div class="chart-info-item">
+                    <span class="ci-label">HESAP</span>
+                    <span class="ci-val" id="regDate">—</span>
+                </div>
+                <div class="chart-info-item">
+                    <span class="ci-label">GÜN</span>
+                    <span class="ci-val" id="ageDay">—</span>
+                </div>
+                <div class="chart-info-item">
+                    <span class="ci-label">KİLO</span>
+                    <span class="ci-val" id="curWeight">—</span>
+                </div>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="growthChart"></canvas>
+            </div>
+            <div class="chart-legend">
+                <span class="legend-dot dot-weight"></span>
+                <span class="legend-text">Kilo (kg) — besleme geçmişi</span>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="game-footer">
+        <span id="footerClock">--:--:--</span>
+        <span class="f-sep">|</span>
+        <span id="footerStatus" class="blink-green">● ONLINE</span>
+        <span class="f-sep">|</span>
+        <span>Sprites by HRedBird on Itch.io</span>
+    </div>
+
+    <script src="bunny.js"></script>
+</body>
+</html>
